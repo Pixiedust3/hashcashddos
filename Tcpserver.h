@@ -1,5 +1,6 @@
 #ifndef TCPSERVER_H
 #define TCPSERVER_H
+#include <QHash>
 #include <QObject>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -22,10 +23,12 @@ signals:
 private slots:
     void onNewConnection();
     void onConnectionDisconnected();
+    void onDataReceived();
 
 private:
     QTcpServer *mserver_;
     std::vector<QTcpSocket *> msocket_;
+    QHash<QTcpSocket *, QByteArray> buffers_;
 };
 
 #endif // TCPSERVER_H
