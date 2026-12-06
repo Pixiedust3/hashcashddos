@@ -31,9 +31,9 @@
 			"/home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsTargets.cmake",
 			"/home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake",
 			"/home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6/Qt6Config.cmake",
-			"/usr/share/cmake-3.25/Modules/FindOpenGL.cmake",
+			"/usr/share/cmake-3.28/Modules/FindOpenGL.cmake",
 			"/home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6/FindWrapOpenGL.cmake",
-			"/usr/share/cmake-3.25/Modules/CMakeFindDependencyMacro.cmake",
+			"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
 			"/home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake",
 			"/home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Gui/Qt6GuiDependencies.cmake",
 			"/home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake",
@@ -71,13 +71,13 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 64,
+				"line" : 65,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 47,
+				"line" : 48,
 				"parent" : 0
 			},
 			{
@@ -147,7 +147,7 @@
 			{
 				"command" : 8,
 				"file" : 7,
-				"line" : 47,
+				"line" : 76,
 				"parent" : 18
 			},
 			{
@@ -179,7 +179,7 @@
 			{
 				"command" : 8,
 				"file" : 7,
-				"line" : 47,
+				"line" : 76,
 				"parent" : 24
 			},
 			{
@@ -199,13 +199,13 @@
 			{
 				"command" : 9,
 				"file" : 5,
-				"line" : 512,
+				"line" : 673,
 				"parent" : 28
 			},
 			{
 				"command" : 6,
 				"file" : 5,
-				"line" : 510,
+				"line" : 671,
 				"parent" : 28
 			}
 		]
@@ -216,14 +216,11 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-DQT_QML_DEBUG -g -fdiagnostics-color=always"
+					"fragment" : "-DQT_QML_DEBUG -g -std=gnu++17 -fdiagnostics-color=always"
 				},
 				{
 					"backtrace" : 14,
 					"fragment" : "-fPIC"
-				},
-				{
-					"fragment" : "-std=gnu++17"
 				}
 			],
 			"defines" : 
@@ -386,7 +383,8 @@
 			[
 				3,
 				6,
-				7
+				7,
+				8
 			]
 		},
 		{
@@ -394,14 +392,14 @@
 			"sourceIndexes" : 
 			[
 				4,
-				8
+				9
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				9
+				10
 			]
 		}
 	],
@@ -445,6 +443,11 @@
 		{
 			"backtrace" : 4,
 			"path" : "Tcpserver.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"path" : "hash.h",
 			"sourceGroupIndex" : 1
 		},
 		{
