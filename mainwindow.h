@@ -8,6 +8,8 @@
 #include "Tcpserver.h"
 #include "hashcash.h"
 
+class QTcpSocket;
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -29,21 +31,27 @@ private:
     QTextBrowser *resultView;
     HashcashMinter *minter;
     HashcashServer *server;
+    QTcpSocket *clientSocket;
     int multiRemaining;
     int multiTotal;
     quint64 elapsedTimerStart;
     int currentBits;
     quint64 attemptCount;
-    int lastZeroBits;
     QList<quint64> multiAttempts;
     QList<qint64> multiTimes;
-    bool loggingEnabled;
+    QString foundToken;
+    quint64 foundNonce;
+    quint64 foundAttempts;
+    qint64 foundElapsed;
 
     QString readResource() const;
     int readBits() const;
     void appendStatus(const QString &line);
     void setMiningButtonsEnabled(bool enabled);
     void resetProgress(int bits);
+    void sendTokenToServer(const QString &token);
+    void renderRunResult(const QString &verdict);
+    void finishRun();
 
 private slots:
     void onStartServerButtonClicked();
@@ -53,5 +61,7 @@ private slots:
     void onTokenFound(const QString &token, quint64 nonce, int attempts);
     void onMiningFinished(bool found);
     void onServerLog(const QString &message);
+    void onServerReply();
+    void onSocketError();
 };
 #endif // MAINWINDOW_H
