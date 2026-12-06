@@ -2,19 +2,23 @@
 #include "./ui_mainwindow.h"
 
 #include <QDateTime>
+#include <QHostAddress>
 #include <QPushButton>
+#include <QTcpSocket>
 #include <QTimer>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , clientSocket(nullptr)
     , multiRemaining(0)
     , multiTotal(0)
     , elapsedTimerStart(0)
     , currentBits(0)
     , attemptCount(0)
-    , lastZeroBits(-1)
-    , loggingEnabled(true)
+    , foundNonce(0)
+    , foundAttempts(0)
+    , foundElapsed(0)
 {
     ui->setupUi(this);
 
@@ -54,7 +58,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pushButton_2, &QPushButton::clicked,
             this, &MainWindow::onMultipleRequestsClicked);
 
-    appendStatus("[GUI] Ready. Set request name and difficulty, then start.");
+    appendStatus("[GUI] Ready. Start the server, then send requests.");
 }
 
 MainWindow::~MainWindow()
@@ -91,7 +95,6 @@ void MainWindow::setMiningButtonsEnabled(bool enabled)
 void MainWindow::resetProgress(int bits)
 {
     currentBits = bits;
-    lastZeroBits = -1;
     progress->setRange(0, bits);
     progress->setValue(0);
     progress->setFormat("leading zeros: %v / %m bits");
@@ -100,15 +103,26 @@ void MainWindow::resetProgress(int bits)
 void MainWindow::onStartServerButtonClicked()
 {
     if (server->isListening()) {
-        appendStatus("[SERVER] Already listening.");
+        server->stopListening();
+        ui->pushButton_3->setText("Start Server");
         return;
     }
-    if (server->startListening(9999))
-        appendStatus("[GUI] Server up. Verification runs against the local demo.");
+    if (server->startListening(9999)) {
+        ui->pushButton_3->setText("Stop Server");
+        appendStatus("[GUI] Server listening on 127.0.0.1:9999 - requests can be sent.");
+    }
 }
 
 void MainWindow::onSingleRequestClicked()
 {
+    if (!server->isListening()) {
+        appendStatus("[CLIENT] request blocked: server not running - press Start Server first.");
+        resultView->clear();
+        resultView->append("<b style='color:#ff5c5c'>NOT SENT - server is not running</b><br><br>"
+                           "Press <b>Start Server</b> before sending a request.");
+        return;
+    }
+
     multiTotal = 0;
     multiRemaining = 0;
     attemptCount = 0;
@@ -128,6 +142,14 @@ void MainWindow::onSingleRequestClicked()
 
 void MainWindow::onMultipleRequestsClicked()
 {
+    if (!server->isListening()) {
+        appendStatus("[CLIENT] request blocked: server not running - press Start Server first.");
+        resultView->clear();
+        resultView->append("<b style='color:#ff5c5c'>NOT SENT - server is not running</b><br><br>"
+                           "Press <b>Start Server</b> before sending requests.");
+        return;
+    }
+
     multiTotal = 5;
     multiRemaining = 5;
     multiAttempts.clear();
@@ -151,12 +173,8 @@ void MainWindow::onMultipleRequestsClicked()
 void MainWindow::onAttemptMined(const HashcashAttempt &attempt)
 {
     ++attemptCount;
-    if (progress->value() != attempt.leadingZeroBits) {
+    if (progress->value() != attempt.leadingZeroBits)
         progress->setValue(qMin(attempt.leadingZeroBits, currentBits));
-        lastZeroBits = attempt.leadingZeroBits;
-    }
-    if (!loggingEnabled)
-        return;
     if (attemptCount <= 12 || attemptCount % 200 == 0
         || attempt.leadingZeroBits >= currentBits - 3) {
         appendStatus(QString("[ATTEMPT] nonce=%1  hash=%2  zeros=%3")
@@ -168,44 +186,119 @@ void MainWindow::onAttemptMined(const HashcashAttempt &attempt)
 
 void MainWindow::onTokenFound(const QString &token, quint64 nonce, int attempts)
 {
-    const qint64 elapsed = QDateTime::currentMSecsSinceEpoch() - elapsedTimerStart;
+    foundToken = token;
+    foundNonce = nonce;
+    foundAttempts = attempts;
+    foundElapsed = QDateTime::currentMSecsSinceEpoch() - elapsedTimerStart;
+
     const QString hash = HashcashMinter::hashHex(token);
-    const bool passed = HashcashMinter::verify(token, currentBits);
+    const bool localPass = HashcashMinter::verify(token, currentBits);
 
     appendStatus(QString("[FOUND] nonce=%1 after %2 attempts in %3 ms")
-                 .arg(nonce).arg(attempts).arg(elapsed));
+                 .arg(nonce).arg(attempts).arg(foundElapsed));
     appendStatus(QString("[TOKEN] %1").arg(token));
     appendStatus(QString("[HASH]  %1").arg(hash));
-    appendStatus(QString("[VERIFY] server re-hashes token -> %1")
-                     .arg(passed ? "PASS" : "FAIL"));
+    appendStatus(QString("[VERIFY] local re-hash -> %1, sending token to server...")
+                     .arg(localPass ? "PASS" : "FAIL"));
 
     if (multiTotal > 0) {
         multiAttempts.append(attempts);
-        multiTimes.append(elapsed);
-        resultView->append(QString("run %1: nonce=%2 attempts=%3 time=%4 ms -> <b style='color:#7ed957'>%5</b>")
-                           .arg(multiTotal - multiRemaining + 1)
-                           .arg(nonce)
-                           .arg(attempts)
-                           .arg(elapsed)
-                           .arg(passed ? "ACCEPTED" : "REJECTED"));
-    } else {
-        resultView->append(QString("<b>Token</b><br>%1<br><br>").arg(token));
-        resultView->append(QString("<b>SHA-256</b><br>%1<br><br>").arg(hash));
-        resultView->append(QString("<b>Difficulty</b> %1 leading zero bits required<br>").arg(currentBits));
-        resultView->append(QString("<b>Nonce</b> %1 &nbsp; <b>Attempts</b> %2 &nbsp; <b>Time</b> %3 ms<br><br>")
-                           .arg(nonce).arg(attempts).arg(elapsed));
-        resultView->append(passed
-                               ? "<b style='color:#7ed957;font-size:14pt'>VERIFY: PASS - request ACCEPTED</b>"
-                               : "<b style='color:#ff5c5c;font-size:14pt'>VERIFY: FAIL - request REJECTED</b>");
+        multiTimes.append(foundElapsed);
     }
+
+    sendTokenToServer(token);
 }
 
-void MainWindow::onMiningFinished(bool found)
+void MainWindow::sendTokenToServer(const QString &token)
 {
-    if (!found) {
-        appendStatus("[CLIENT] Mining stopped without a solution.");
+    clientSocket = new QTcpSocket(this);
+    QTcpSocket *sock = clientSocket;
+
+    connect(sock, &QTcpSocket::connected, this, [this, sock]() {
+        const QByteArray payload = QString("%1|%2\n").arg(foundToken).arg(currentBits).toUtf8();
+        sock->write(payload);
+        sock->flush();
+        appendStatus(QString("[CLIENT] sent %1 bytes to 127.0.0.1:9999, awaiting verdict...")
+                     .arg(payload.size()));
+    });
+    connect(sock, &QTcpSocket::readyRead, this, &MainWindow::onServerReply);
+    connect(sock, &QTcpSocket::errorOccurred, this, &MainWindow::onSocketError);
+
+    QTimer::singleShot(8000, this, [this, sock]() {
+        if (clientSocket != sock)
+            return;
+        appendStatus("[CLIENT] timeout: no reply from server within 8s.");
+        clientSocket = nullptr;
+        sock->deleteLater();
+        renderRunResult("TIMEOUT");
+        finishRun();
+    });
+
+    appendStatus("[CLIENT] Connecting to 127.0.0.1:9999...");
+    sock->connectToHost(QHostAddress::LocalHost, 9999);
+}
+
+void MainWindow::onServerReply()
+{
+    const QString verdict = QString::fromLatin1(clientSocket->readAll()).trimmed();
+    if (verdict.isEmpty())
+        return;
+
+    appendStatus(QString("[VERIFY] server replied: %1").arg(verdict));
+    clientSocket->disconnectFromHost();
+    clientSocket->deleteLater();
+    clientSocket = nullptr;
+
+    renderRunResult(verdict);
+    finishRun();
+}
+
+void MainWindow::onSocketError()
+{
+    if (!clientSocket)
+        return;
+    const QString error = clientSocket->errorString();
+    appendStatus(QString("[CLIENT] connection failed: %1").arg(error));
+    clientSocket->deleteLater();
+    clientSocket = nullptr;
+    renderRunResult(QString("ERROR: %1").arg(error));
+    finishRun();
+}
+
+void MainWindow::renderRunResult(const QString &verdict)
+{
+    const bool accepted = (verdict == "ACCEPT");
+    const bool failed = verdict.startsWith("ERROR") || verdict == "TIMEOUT";
+
+    if (multiTotal > 0) {
+        const QString color = accepted ? "#7ed957" : (failed ? "#ffb84d" : "#ff5c5c");
+        resultView->append(QString("run %1: nonce=%2 attempts=%3 time=%4 ms -> "
+                                   "<b style='color:%5'>%6</b>")
+                           .arg(multiTotal - multiRemaining + 1)
+                           .arg(foundNonce)
+                           .arg(foundAttempts)
+                           .arg(foundElapsed)
+                           .arg(color)
+                           .arg(failed ? verdict : (accepted ? "ACCEPTED" : "REJECTED")));
+        return;
     }
 
+    const QString hash = HashcashMinter::hashHex(foundToken);
+    resultView->append(QString("<b>Token</b><br>%1<br><br>").arg(foundToken));
+    resultView->append(QString("<b>SHA-256</b><br>%1<br><br>").arg(hash));
+    resultView->append(QString("<b>Difficulty</b> %1 leading zero bits required<br>").arg(currentBits));
+    resultView->append(QString("<b>Nonce</b> %1 &nbsp; <b>Attempts</b> %2 &nbsp; <b>Time</b> %3 ms<br><br>")
+                       .arg(foundNonce).arg(foundAttempts).arg(foundElapsed));
+    if (accepted)
+        resultView->append("<b style='color:#7ed957;font-size:14pt'>SERVER: ACCEPT - request accepted</b>");
+    else if (failed)
+        resultView->append(QString("<b style='color:#ffb84d;font-size:14pt'>SERVER: %1</b>").arg(verdict));
+    else
+        resultView->append("<b style='color:#ff5c5c;font-size:14pt'>SERVER: REJECT - request rejected</b>");
+}
+
+void MainWindow::finishRun()
+{
     if (multiTotal > 0) {
         --multiRemaining;
         if (multiRemaining > 0) {
@@ -227,15 +320,21 @@ void MainWindow::onMiningFinished(bool found)
         resultView->append("<br><b>[SUMMARY]</b>");
         resultView->append(QString("runs: %1 &nbsp; total attempts: %2 &nbsp; total time: %3 ms")
                            .arg(multiTimes.size()).arg(totalAttempts).arg(totalTime));
-        resultView->append(QString("avg attempts per token: %1 &nbsp; avg time: %2 ms")
-                           .arg(totalAttempts / qMax<size_t>(1, multiTimes.size()))
-                           .arg(totalTime / qMax<size_t>(1, multiTimes.size())));
-        appendStatus(QString("[MULTI] complete: %1/%2 accepted")
+        appendStatus(QString("[MULTI] complete: %1/%2 runs finished")
                      .arg(multiTimes.size()).arg(multiTotal));
         multiTotal = 0;
     }
 
     setMiningButtonsEnabled(true);
+}
+
+void MainWindow::onMiningFinished(bool found)
+{
+    if (!found) {
+        appendStatus("[CLIENT] Mining stopped without a solution.");
+        multiTotal = 0;
+        setMiningButtonsEnabled(true);
+    }
 }
 
 void MainWindow::onServerLog(const QString &message)
