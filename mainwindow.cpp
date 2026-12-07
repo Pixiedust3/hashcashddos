@@ -63,6 +63,8 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
+    server->disconnect(this);
+    minter->disconnect(this);
     delete ui;
 }
 
