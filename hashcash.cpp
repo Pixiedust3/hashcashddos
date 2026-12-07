@@ -69,7 +69,10 @@ void HashcashMinter::start(const QString &resource, int bits)
 
 void HashcashMinter::stop()
 {
+    if (!running_)
+        return;
     running_ = false;
+    emit finished(false);
 }
 
 void HashcashMinter::mineChunk()
