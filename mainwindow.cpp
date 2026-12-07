@@ -105,12 +105,30 @@ void MainWindow::onStartServerButtonClicked()
     if (server->isListening()) {
         server->stopListening();
         ui->pushButton_3->setText("Start Server");
+        cancelInFlight();
         return;
     }
     if (server->startListening(9999)) {
         ui->pushButton_3->setText("Stop Server");
         appendStatus("[GUI] Server listening on 127.0.0.1:9999 - requests can be sent.");
     }
+}
+
+void MainWindow::cancelInFlight()
+{
+    const bool busy = clientSocket || !ui->pushButton->isEnabled();
+    if (clientSocket) {
+        clientSocket->disconnect(this);
+        clientSocket->abort();
+        clientSocket->deleteLater();
+        clientSocket = nullptr;
+    }
+    multiTotal = 0;
+    multiRemaining = 0;
+    minter->stop();
+    setMiningButtonsEnabled(true);
+    if (busy)
+        appendStatus("[GUI] ongoing request cancelled.");
 }
 
 void MainWindow::onSingleRequestClicked()
@@ -305,6 +323,15 @@ void MainWindow::finishRun()
             attemptCount = 0;
             elapsedTimerStart = QDateTime::currentMSecsSinceEpoch();
             QTimer::singleShot(100, this, [this]() {
+                if (multiRemaining <= 0)
+                    return;
+                if (!server->isListening()) {
+                    multiTotal = 0;
+                    multiRemaining = 0;
+                    setMiningButtonsEnabled(true);
+                    appendStatus("[GUI] multi run cancelled - server stopped.");
+                    return;
+                }
                 minter->start(readResource(), currentBits);
             });
             return;
@@ -331,8 +358,9 @@ void MainWindow::finishRun()
 void MainWindow::onMiningFinished(bool found)
 {
     if (!found) {
-        appendStatus("[CLIENT] Mining stopped without a solution.");
+        appendStatus("[CLIENT] Mining stopped.");
         multiTotal = 0;
+        multiRemaining = 0;
         setMiningButtonsEnabled(true);
     }
 }

@@ -52,6 +52,7 @@ private:
     void sendTokenToServer(const QString &token);
     void renderRunResult(const QString &verdict);
     void finishRun();
+    void cancelInFlight();
 
 private slots:
     void onStartServerButtonClicked();
