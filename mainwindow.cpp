@@ -15,7 +15,6 @@ MainWindow::MainWindow(QWidget *parent)
     , multiTotal(0)
     , elapsedTimerStart(0)
     , currentBits(0)
-    , attemptCount(0)
     , foundNonce(0)
     , foundAttempts(0)
     , foundElapsed(0)
@@ -29,7 +28,7 @@ MainWindow::MainWindow(QWidget *parent)
     progress = new QProgressBar(ui->frame_5);
     progress->setGeometry(10, 130, 421, 30);
     progress->setStyleSheet("background-color: #1F2120; color: #d4d4d4; border: 1px solid #444;");
-    progress->setRange(0, 20);
+    progress->setRange(0, 16);
     progress->setValue(0);
     progress->setFormat("leading zeros: %v / %m bits");
 
@@ -37,7 +36,9 @@ MainWindow::MainWindow(QWidget *parent)
     resultView->setGeometry(10, 33, 421, 287);
     resultView->setStyleSheet("background-color: #1F2120; color: #d4d4d4;");
 
+    ui->textBrowser->setPlainText("example.com/register");
     ui->textBrowser->setReadOnly(false);
+    ui->textEdit->setPlainText("16");
 
     minter = new HashcashMinter(this);
     server = new HashcashServer(this);
@@ -63,6 +64,8 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
+    server->disconnect(this);
+    minter->disconnect(this);
     delete ui;
 }
 
@@ -77,7 +80,7 @@ int MainWindow::readBits() const
     bool ok = false;
     const int bits = ui->textEdit->toPlainText().trimmed().toInt(&ok);
     if (!ok || bits < 1)
-        return 20;
+        return 16;
     return qBound(1, bits, 26);
 }
 
@@ -143,10 +146,11 @@ void MainWindow::onSingleRequestClicked()
 
     multiTotal = 0;
     multiRemaining = 0;
-    attemptCount = 0;
     const int bits = readBits();
     resetProgress(bits);
     resultView->clear();
+    resultView->append(QString("<b>[REQUEST]</b> %1").arg(readResource()));
+    resultView->append(QString("<b>[STATUS]</b> minting token - difficulty %1 bits<br>").arg(bits));
 
     appendStatus("--------------------------------------------------");
     appendStatus(QString("[CHALLENGE] resource=\"%1\" target=%2 bits")
@@ -173,7 +177,8 @@ void MainWindow::onMultipleRequestsClicked()
     multiAttempts.clear();
     multiTimes.clear();
     resultView->clear();
-    resultView->append(QString("<b>[MULTI] Running %1 minted requests</b>").arg(multiTotal));
+    resultView->append(QString("<b>[MULTI] Running %1 minted requests at %2 bits</b>")
+                       .arg(multiTotal).arg(readBits()));
 
     const int bits = readBits();
     resetProgress(bits);
@@ -183,26 +188,22 @@ void MainWindow::onMultipleRequestsClicked()
                  .arg(multiTotal).arg(bits));
 
     setMiningButtonsEnabled(false);
-    attemptCount = 0;
     elapsedTimerStart = QDateTime::currentMSecsSinceEpoch();
     minter->start(readResource(), bits);
 }
 
 void MainWindow::onAttemptMined(const HashcashAttempt &attempt)
 {
-    ++attemptCount;
-    if (progress->value() != attempt.leadingZeroBits)
-        progress->setValue(qMin(attempt.leadingZeroBits, currentBits));
-    if (attemptCount <= 12 || attemptCount % 200 == 0
-        || attempt.leadingZeroBits >= currentBits - 3) {
-        appendStatus(QString("[ATTEMPT] nonce=%1  hash=%2  zeros=%3")
-                     .arg(attempt.nonce)
-                     .arg(attempt.hashHex)
-                     .arg(attempt.leadingZeroBits));
-    }
+    progress->setValue(qMax(progress->value(),
+                            qMin(attempt.leadingZeroBits, currentBits)));
+    appendStatus(QString("[ATTEMPT] nonce=%1  hash=%2  zeros=%3  (attempt %4)")
+                 .arg(attempt.nonce)
+                 .arg(attempt.hashHex)
+                 .arg(attempt.leadingZeroBits)
+                 .arg(attempt.attempts));
 }
 
-void MainWindow::onTokenFound(const QString &token, quint64 nonce, int attempts)
+void MainWindow::onTokenFound(const QString &token, quint64 nonce, quint64 attempts)
 {
     foundToken = token;
     foundNonce = nonce;
@@ -320,7 +321,6 @@ void MainWindow::finishRun()
     if (multiTotal > 0) {
         --multiRemaining;
         if (multiRemaining > 0) {
-            attemptCount = 0;
             elapsedTimerStart = QDateTime::currentMSecsSinceEpoch();
             QTimer::singleShot(100, this, [this]() {
                 if (multiRemaining <= 0)

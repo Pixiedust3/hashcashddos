@@ -36,7 +36,6 @@ private:
     int multiTotal;
     quint64 elapsedTimerStart;
     int currentBits;
-    quint64 attemptCount;
     QList<quint64> multiAttempts;
     QList<qint64> multiTimes;
     QString foundToken;
@@ -59,7 +58,7 @@ private slots:
     void onSingleRequestClicked();
     void onMultipleRequestsClicked();
     void onAttemptMined(const HashcashAttempt &attempt);
-    void onTokenFound(const QString &token, quint64 nonce, int attempts);
+    void onTokenFound(const QString &token, quint64 nonce, quint64 attempts);
     void onMiningFinished(bool found);
     void onServerLog(const QString &message);
     void onServerReply();
