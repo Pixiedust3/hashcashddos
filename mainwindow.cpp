@@ -15,7 +15,6 @@ MainWindow::MainWindow(QWidget *parent)
     , multiTotal(0)
     , elapsedTimerStart(0)
     , currentBits(0)
-    , attemptCount(0)
     , foundNonce(0)
     , foundAttempts(0)
     , foundElapsed(0)
@@ -145,7 +144,6 @@ void MainWindow::onSingleRequestClicked()
 
     multiTotal = 0;
     multiRemaining = 0;
-    attemptCount = 0;
     const int bits = readBits();
     resetProgress(bits);
     resultView->clear();
@@ -185,26 +183,22 @@ void MainWindow::onMultipleRequestsClicked()
                  .arg(multiTotal).arg(bits));
 
     setMiningButtonsEnabled(false);
-    attemptCount = 0;
     elapsedTimerStart = QDateTime::currentMSecsSinceEpoch();
     minter->start(readResource(), bits);
 }
 
 void MainWindow::onAttemptMined(const HashcashAttempt &attempt)
 {
-    ++attemptCount;
-    if (progress->value() != attempt.leadingZeroBits)
-        progress->setValue(qMin(attempt.leadingZeroBits, currentBits));
-    if (attemptCount <= 12 || attemptCount % 200 == 0
-        || attempt.leadingZeroBits >= currentBits - 3) {
-        appendStatus(QString("[ATTEMPT] nonce=%1  hash=%2  zeros=%3")
-                     .arg(attempt.nonce)
-                     .arg(attempt.hashHex)
-                     .arg(attempt.leadingZeroBits));
-    }
+    progress->setValue(qMax(progress->value(),
+                            qMin(attempt.leadingZeroBits, currentBits)));
+    appendStatus(QString("[ATTEMPT] nonce=%1  hash=%2  zeros=%3  (attempt %4)")
+                 .arg(attempt.nonce)
+                 .arg(attempt.hashHex)
+                 .arg(attempt.leadingZeroBits)
+                 .arg(attempt.attempts));
 }
 
-void MainWindow::onTokenFound(const QString &token, quint64 nonce, int attempts)
+void MainWindow::onTokenFound(const QString &token, quint64 nonce, quint64 attempts)
 {
     foundToken = token;
     foundNonce = nonce;
@@ -322,7 +316,6 @@ void MainWindow::finishRun()
     if (multiTotal > 0) {
         --multiRemaining;
         if (multiRemaining > 0) {
-            attemptCount = 0;
             elapsedTimerStart = QDateTime::currentMSecsSinceEpoch();
             QTimer::singleShot(100, this, [this]() {
                 if (multiRemaining <= 0)
