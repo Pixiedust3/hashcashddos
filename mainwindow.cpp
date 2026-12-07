@@ -28,7 +28,7 @@ MainWindow::MainWindow(QWidget *parent)
     progress = new QProgressBar(ui->frame_5);
     progress->setGeometry(10, 130, 421, 30);
     progress->setStyleSheet("background-color: #1F2120; color: #d4d4d4; border: 1px solid #444;");
-    progress->setRange(0, 20);
+    progress->setRange(0, 16);
     progress->setValue(0);
     progress->setFormat("leading zeros: %v / %m bits");
 
@@ -36,7 +36,9 @@ MainWindow::MainWindow(QWidget *parent)
     resultView->setGeometry(10, 33, 421, 287);
     resultView->setStyleSheet("background-color: #1F2120; color: #d4d4d4;");
 
+    ui->textBrowser->setPlainText("example.com/register");
     ui->textBrowser->setReadOnly(false);
+    ui->textEdit->setPlainText("16");
 
     minter = new HashcashMinter(this);
     server = new HashcashServer(this);
@@ -78,7 +80,7 @@ int MainWindow::readBits() const
     bool ok = false;
     const int bits = ui->textEdit->toPlainText().trimmed().toInt(&ok);
     if (!ok || bits < 1)
-        return 20;
+        return 16;
     return qBound(1, bits, 26);
 }
 
@@ -147,6 +149,8 @@ void MainWindow::onSingleRequestClicked()
     const int bits = readBits();
     resetProgress(bits);
     resultView->clear();
+    resultView->append(QString("<b>[REQUEST]</b> %1").arg(readResource()));
+    resultView->append(QString("<b>[STATUS]</b> minting token - difficulty %1 bits<br>").arg(bits));
 
     appendStatus("--------------------------------------------------");
     appendStatus(QString("[CHALLENGE] resource=\"%1\" target=%2 bits")
@@ -173,7 +177,8 @@ void MainWindow::onMultipleRequestsClicked()
     multiAttempts.clear();
     multiTimes.clear();
     resultView->clear();
-    resultView->append(QString("<b>[MULTI] Running %1 minted requests</b>").arg(multiTotal));
+    resultView->append(QString("<b>[MULTI] Running %1 minted requests at %2 bits</b>")
+                       .arg(multiTotal).arg(readBits()));
 
     const int bits = readBits();
     resetProgress(bits);
