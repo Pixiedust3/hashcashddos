@@ -1,5 +1,10 @@
 /home/sirus/Desktop/NTC_ddos/build/Desktop_Qt_6_7_2-Debug/NTC_ddos_autogen/EWIEGA46WW/moc_mainwindow.cpp: /home/sirus/Desktop/NTC_ddos/mainwindow.h \
   /home/sirus/Desktop/NTC_ddos/build/Desktop_Qt_6_7_2-Debug/NTC_ddos_autogen/moc_predefs.h \
+  /home/sirus/Desktop/NTC_ddos/Tcpserver.h \
+  /home/sirus/Desktop/NTC_ddos/hashcash.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/QHash \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/QObject \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/QString \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/q20functional.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/q20memory.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/q20type_traits.h \
@@ -44,6 +49,7 @@
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qglobalstatic.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qhash.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qhashfunctions.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiodevice.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiodevicebase.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiterable.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiterator.h \
@@ -111,6 +117,7 @@
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qtversionchecks.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qtypeinfo.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qtypes.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qurl.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qutf8stringview.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qvariant.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qvarlengtharray.h \
@@ -130,21 +137,42 @@
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qkeysequence.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpaintdevice.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpalette.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpen.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpixelformat.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpixmap.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpolygon.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qregion.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qrgb.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qrgba64.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextcursor.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextdocument.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextformat.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextoption.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtgui-config.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtguiexports.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtguiglobal.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtransform.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qwindowdefs.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/QTcpServer \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/QTcpSocket \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qabstractsocket.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qhostaddress.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtcpserver.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtcpsocket.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtnetwork-config.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtnetworkexports.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtnetworkglobal.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/QMainWindow \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/QProgressBar \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/QTextBrowser \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qabstractscrollarea.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qframe.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qmainwindow.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qprogressbar.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qsizepolicy.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtabwidget.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtextbrowser.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtextedit.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \

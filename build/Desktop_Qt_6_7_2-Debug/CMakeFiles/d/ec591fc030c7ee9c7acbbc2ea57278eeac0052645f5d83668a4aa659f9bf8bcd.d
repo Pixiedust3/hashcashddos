@@ -6,10 +6,15 @@ NTC_ddos_autogen/timestamp: \
   CMakeFiles/3.28.3/CMakeCXXCompiler.cmake \
   CMakeFiles/3.28.3/CMakeSystem.cmake \
   NTC_ddos_autogen/moc_predefs.h \
+  /home/sirus/Desktop/NTC_ddos/hashcash.cpp \
+  /home/sirus/Desktop/NTC_ddos/hashcash.h \
   /home/sirus/Desktop/NTC_ddos/main.cpp \
   /home/sirus/Desktop/NTC_ddos/mainwindow.cpp \
   /home/sirus/Desktop/NTC_ddos/mainwindow.h \
   /home/sirus/Desktop/NTC_ddos/mainwindow.ui \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/QHash \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/QObject \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/QString \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/q20functional.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/q20memory.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/q20type_traits.h \
@@ -54,6 +59,7 @@ NTC_ddos_autogen/timestamp: \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qglobalstatic.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qhash.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qhashfunctions.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiodevice.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiodevicebase.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiterable.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qiterator.h \
@@ -121,6 +127,7 @@ NTC_ddos_autogen/timestamp: \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qtversionchecks.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qtypeinfo.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qtypes.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qurl.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qutf8stringview.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qvariant.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtCore/qvarlengtharray.h \
@@ -140,21 +147,42 @@ NTC_ddos_autogen/timestamp: \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qkeysequence.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpaintdevice.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpalette.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpen.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpixelformat.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpixmap.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qpolygon.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qregion.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qrgb.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qrgba64.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextcursor.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextdocument.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextformat.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtextoption.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtgui-config.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtguiexports.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtguiglobal.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qtransform.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtGui/qwindowdefs.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/QTcpServer \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/QTcpSocket \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qabstractsocket.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qhostaddress.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtcpserver.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtcpsocket.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtnetwork-config.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtnetworkexports.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtNetwork/qtnetworkglobal.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/QMainWindow \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/QProgressBar \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/QTextBrowser \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qabstractscrollarea.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qframe.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qmainwindow.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qprogressbar.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qsizepolicy.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtabwidget.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtextbrowser.h \
+  /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtextedit.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
   /home/sirus/Qt/6.7.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -357,6 +385,31 @@ NTC_ddos_autogen/timestamp: \
   /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets-relwithdebinfo.cmake \
   /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake \
   /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkDependencies.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkPlugins.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkTargets-relwithdebinfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6NetworkVersionlessTargets.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginAdditionalTargetInfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginConfig.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginTargets-relwithdebinfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QGlibNetworkInformationPluginTargets.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginAdditionalTargetInfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginConfig.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginTargets-relwithdebinfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QNetworkManagerNetworkInformationPluginTargets.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginAdditionalTargetInfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginConfig.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginTargets-relwithdebinfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendCertOnlyPluginTargets.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginAdditionalTargetInfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginConfig.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets-relwithdebinfo.cmake \
+  /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Network/Qt6QTlsBackendOpenSSLPluginTargets.cmake \
   /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake \
   /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake \
   /home/sirus/Qt/6.7.2/gcc_64/lib/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake \
@@ -633,78 +686,22 @@ NTC_ddos_autogen/timestamp: \
   /usr/lib/gcc/x86_64-linux-gnu/12/include/stdarg.h \
   /usr/lib/gcc/x86_64-linux-gnu/12/include/stdbool.h \
   /usr/lib/gcc/x86_64-linux-gnu/12/include/stddef.h \
-  /usr/share/cmake-3.28/Modules/CMakeCXXCompiler.cmake.in \
-  /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp \
   /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake \
   /usr/share/cmake-3.28/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake \
   /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeCompilerIdDetection.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeDetermineCompileFeatures.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeDetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeFindBinUtils.cmake \
   /usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake \
   /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake \
   /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake \
   /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeParseImplicitIncludeInfo.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeParseImplicitLinkInfo.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeParseLibraryArchitecture.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeSystem.cmake.in \
   /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake \
   /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/CMakeTestCompilerCommon.cmake \
   /usr/share/cmake-3.28/Modules/CheckCXXCompilerFlag.cmake \
   /usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake \
   /usr/share/cmake-3.28/Modules/CheckIncludeFileCXX.cmake \
   /usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/ADSP-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/ARMCC-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/ARMClang-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/AppleClang-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Borland-DetermineCompiler.cmake \
   /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompilerInternal.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Cray-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/CrayClang-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Embarcadero-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Fujitsu-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/GHS-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake \
   /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/GNU-FindBinUtils.cmake \
   /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/HP-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/IAR-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Intel-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/MSVC-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/NVHPC-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/NVIDIA-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/OrangeC-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/PGI-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/PathScale-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/SCO-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/TI-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Tasking-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/Watcom-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/XL-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake \
-  /usr/share/cmake-3.28/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake \
   /usr/share/cmake-3.28/Modules/FeatureSummary.cmake \
   /usr/share/cmake-3.28/Modules/FindOpenGL.cmake \
   /usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake \
@@ -716,9 +713,7 @@ NTC_ddos_autogen/timestamp: \
   /usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake \
   /usr/share/cmake-3.28/Modules/Internal/CheckFlagCommonConfig.cmake \
   /usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake \
-  /usr/share/cmake-3.28/Modules/Internal/FeatureTesting.cmake \
   /usr/share/cmake-3.28/Modules/MacroAddFileDependencies.cmake \
-  /usr/share/cmake-3.28/Modules/Platform/Linux-Determine-CXX.cmake \
   /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake \
   /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake \
   /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake \

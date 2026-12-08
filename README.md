@@ -4,6 +4,10 @@ A Qt 6 desktop demo of hashcash proof-of-work as DDoS protection. Instead of let
 clients send requests for free, each request must carry a minted token that cost real
 CPU time to compute.
 
+## Demo
+
+![livehash demo](livehash.gif)
+
 ## How it works
 
 1. Client builds a challenge string `resource:timestamp` and searches for a nonce such
