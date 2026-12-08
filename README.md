@@ -1,4 +1,4 @@
-# NTC_ddos
+# HashCash DDoS prevention
 
 A Qt 6 desktop demo of hashcash proof-of-work as DDoS protection. Instead of letting
 clients send requests for free, each request must carry a minted token that cost real
